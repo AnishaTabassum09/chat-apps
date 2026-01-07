@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="card">
+    <div class="logo">💬</div>
+    <h1 class="title">Welcome Back!</h1>
+    <p class="subtitle">Log in to continue to ChatApp</p>
+
+    <form id="loginForm" class="form">
+      <label class="field">
+        <span class="field-label">Username or Email</span>
+        <div class="input-wrap">
+          <span class="icon">👤</span>
+          <input name="identifier" placeholder="Enter your username or email" required />
+        </div>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Password</span>
+        <div class="input-wrap">
+          <span class="icon">🔒</span>
+          <input name="password" type="password" placeholder="Enter your password" required />
+          <button type="button" id="togglePwd" class="pwd-toggle">👁️</button>
+        </div>
+      </label>
+
+      <div style="text-align:right;margin-top:-6px;margin-bottom:6px"><a href="/forgot-password" style="color:var(--accent);text-decoration:none">Forgot Password?</a></div>
+
+      <button class="primary" type="submit">Login</button>
+    </form>
+
+    <p class="small">Don't have an account? <a href="/">Sign Up</a></p>
+  </main>
+
+<script>
+document.getElementById('togglePwd').addEventListener('click', () => {
+  const pwd = document.querySelector('input[name="password"]');
+  pwd.type = pwd.type === 'password' ? 'text' : 'password';
+});
+
+const form = document.getElementById('loginForm');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form).entries());
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const body = await res.json();
+    if (body.ok) {
+      // Store token in sessionStorage (per-window, not shared)
+      sessionStorage.setItem('token', body.token);
+      sessionStorage.setItem('user', JSON.stringify(body.user));
+      alert('Welcome back, ' + body.user.username);
+      // Redirect to chat or dashboard
+      window.location.href = '/chat';
+    } else {
+      alert('Error: ' + (body.error || 'Unknown'));
+    }
+  } catch (err) {
+    alert('Network error');
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat</title>
+  <link rel="stylesheet" href="/chat-styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <h2>Your Chats</h2>
+        <a href="/" class="btn">New</a>
+      </header>
+      <div id="conversations" class="conversations">
+        <!-- conversation items will be injected here -->
+      </div>
+    </aside>
+
+    <main class="chat-main">
+      <div id="chatWindow" class="chat-window empty">
+        <div class="placeholder">Select a conversation to start messaging</div>
+      </div>
+
+      <form id="messageForm" class="message-form">
+        <input id="messageInput" autocomplete="off" placeholder="Type a message" />
+        <button type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <!-- Socket.io client must load before chat.js -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/chat.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!(sessionStorage.getItem('token') || localStorage.getItem('token'))) {
+        window.location.href = '/login';
+        return;
+      }
+
+      try {
+        await loadConversations();
+      } catch (err) {
+        console.error('Failed loading conversations', err);
+      }
+
+      if (typeof initSocket === 'function') initSocket();
+    });
+  </script>
+</body>
+</html>

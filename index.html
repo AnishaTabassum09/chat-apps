@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="card">
+    <div class="logo">💬</div>
+    <h1 class="title">Join the Network</h1>
+    <p class="subtitle">Create an account to start connecting.</p>
+
+    <form id="signupForm" class="form">
+      <label class="field">
+        <span class="field-label">Username</span>
+        <div class="input-wrap">
+          <span class="icon">👤</span>
+          <input name="username" placeholder="Enter your username" required />
+        </div>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Email Address</span>
+        <div class="input-wrap">
+          <span class="icon">✉️</span>
+          <input name="email" type="email" placeholder="Enter your email" required />
+        </div>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Password</span>
+        <div class="input-wrap">
+          <span class="icon">🔒</span>
+          <input name="password" type="password" placeholder="Enter your password" required />
+          <button type="button" id="togglePwd" class="pwd-toggle">👁️</button>
+        </div>
+      </label>
+
+      <button class="primary" type="submit">Sign Up</button>
+    </form>
+
+    <p class="small">Already have an account? <a href="/login">Log In</a></p>
+  </main>
+
+<script>
+document.getElementById('togglePwd').addEventListener('click', () => {
+  const pwd = document.querySelector('input[name="password"]');
+  pwd.type = pwd.type === 'password' ? 'text' : 'password';
+});
+
+const form = document.getElementById('signupForm');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form).entries());
+  try {
+    const res = await fetch('/api/signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const body = await res.json();
+    if (body.ok) {
+      alert('Signed up — welcome ' + body.user.username);
+      form.reset();
+      window.location.href = '/login';
+    } else {
+      alert('Error: ' + (body.error || 'Unknown'));
+    }
+  } catch (err) {
+    alert('Network error');
+  }
+});
+</script>
+</body>
+</html>

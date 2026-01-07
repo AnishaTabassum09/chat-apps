@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings</title>
+  <link rel="stylesheet" href="/chat-styles.css">
+  <style>
+    .settings-container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .settings-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+
+    .settings-header .avatar {
+      width: 64px;
+      height: 64px;
+      font-size: 28px;
+    }
+
+    .settings-header-info h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .settings-header-info p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .settings-section {
+      margin-bottom: 32px;
+    }
+
+    .settings-section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      padding-left: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .settings-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .settings-item:hover {
+      background: rgba(255,255,255,.02);
+    }
+
+    .settings-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .settings-item-icon {
+      font-size: 20px;
+      width: 28px;
+      text-align: center;
+    }
+
+    .settings-item-text h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .settings-item-text p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .settings-item-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    .toggle {
+      width: 48px;
+      height: 28px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.1);
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    .toggle.active {
+      background: var(--accent);
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: white;
+      top: 2px;
+      left: 2px;
+      transition: left 0.3s;
+    }
+
+    .toggle.active::after {
+      left: 22px;
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .logout-btn {
+      width: 100%;
+      padding: 14px;
+      background: #8b3a3a;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .logout-btn:hover {
+      background: #a04545;
+    }
+
+    /* Modal for edit profile */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 12px 48px rgba(0,0,0,.7);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.05);
+      background: transparent;
+      color: inherit;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .btn-group button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.1);
+      color: var(--muted);
+    }
+
+    .btn-save {
+      background: var(--accent);
+      color: #042a31;
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      cursor: pointer;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .back-btn:hover {
+      background: rgba(21,176,255,.1);
+      border-radius: 6px;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.05);
+      background: transparent;
+      color: inherit;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    select option {
+      background: #0b2630;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div style="background: #041018; min-height: 100vh;">
+    <div class="settings-container">
+      <button class="back-btn" onclick="window.location.href='/chat'">← Back</button>
+
+      <div class="settings-header">
+        <div class="avatar" id="userAvatar" style="cursor: pointer; position: relative;" title="Click to change profile picture" onclick="document.getElementById('profilePictureInput').click()">
+          <img id="profilePictureImg" style="width: 100%; height: 100%; border-radius: 8px; object-fit: cover; display: none;" />
+          <span id="avatarText">U</span>
+        </div>
+        <input type="file" id="profilePictureInput" style="display: none;" accept="image/*" onchange="uploadProfilePicture()" />
+        <div class="settings-header-info">
+          <h2 id="userName">Your Name</h2>
+          <p id="userHandle">@username</p>
+        </div>
+      </div>
+
+      <!-- Account Section -->
+      <div class="settings-section">
+        <div class="settings-section-title">Account</div>
+        
+        <div class="settings-item" onclick="openEditProfileModal()">
+          <div class="settings-item-left">
+            <div class="settings-item-icon">👤</div>
+            <div class="settings-item-text">
+              <h3>Edit Profile</h3>
+              <p>Update your name and email</p>
+            </div>
+          </div>
+          <div class="settings-item-right">
+            <span class="arrow">›</span>
+          </div>
+        </div>
+
+        <div class="settings-item" onclick="openChangePasswordModal()">
+          <div class="settings-item-left">
+            <div class="settings-item-icon">🔐</div>
+            <div class="settings-item-text">
+              <h3>Change Password</h3>
+              <p>Update your password</p>
+            </div>
+          </div>
+          <div class="settings-item-right">
+            <span class="arrow">›</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preferences Section -->
+      <div class="settings-section">
+        <div class="settings-section-title">Preferences</div>
+        
+        <div class="settings-item">
+          <div class="settings-item-left">
+            <div class="settings-item-icon">🔔</div>
+            <div class="settings-item-text">
+              <h3>Notifications</h3>
+              <p>Message alerts and sounds</p>
+            </div>
+          </div>
+          <button class="toggle active" id="notificationToggle" onclick="toggleNotifications(this)"></button>
+        </div>
+
+        <!-- Appearance option removed -->
+      </div>
+
+      <!-- Privacy Section -->
+      <div class="settings-section">
+        <div class="settings-section-title">Privacy</div>
+        
+        <div class="settings-item">
+          <div class="settings-item-left">
+            <div class="settings-item-icon">👁️</div>
+            <div class="settings-item-text">
+              <h3>Online Status</h3>
+              <p>Show when you're online</p>
+            </div>
+          </div>
+          <button class="toggle active" id="onlineStatusToggle" onclick="toggleOnlineStatus(this)"></button>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-item-left">
+            <div class="settings-item-icon">✓</div>
+            <div class="settings-item-text">
+              <h3>Read Receipts</h3>
+              <p>Show when you've read messages</p>
+            </div>
+          </div>
+          <button class="toggle active" id="readReceiptsToggle" onclick="toggleReadReceipts(this)"></button>
+        </div>
+      </div>
+
+      <!-- Logout -->
+      <button class="logout-btn" onclick="logout()">
+        <span>🚪</span> Log Out
+      </button>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal" id="editProfileModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Edit Profile</h2>
+        <button class="modal-close" onclick="closeEditProfileModal()">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="editName" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="editEmail" placeholder="your@email.com">
+      </div>
+      <div class="btn-group">
+        <button class="btn-cancel" onclick="closeEditProfileModal()">Cancel</button>
+        <button class="btn-save" onclick="saveProfile()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div class="modal" id="changePasswordModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Change Password</h2>
+        <button class="modal-close" onclick="closeChangePasswordModal()">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Current Password</label>
+        <input type="password" id="currentPassword" placeholder="Enter current password">
+      </div>
+      <div class="form-group">
+        <label>New Password</label>
+        <input type="password" id="newPassword" placeholder="Enter new password">
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm new password">
+      </div>
+      <div class="btn-group">
+        <button class="btn-cancel" onclick="closeChangePasswordModal()">Cancel</button>
+        <button class="btn-save" onclick="changePassword()">Update</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Appearance modal removed -->
+
+  <script>
+    // Load user info and preferences on page load
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!sessionStorage.getItem('token')) {
+        window.location.href = '/login';
+        return;
+      }
+
+      const user = JSON.parse(sessionStorage.getItem('user'));
+      if (user) {
+        // Display profile picture if available
+        if (user.profile_picture_url) {
+          const img = document.getElementById('profilePictureImg');
+          img.src = user.profile_picture_url;
+          img.style.display = 'block';
+          document.getElementById('avatarText').style.display = 'none';
+        } else {
+          document.getElementById('avatarText').textContent = user.username.charAt(0).toUpperCase();
+        }
+        document.getElementById('userName').textContent = user.username;
+        document.getElementById('userHandle').textContent = '@' + user.username;
+        document.getElementById('editName').value = user.username;
+        document.getElementById('editEmail').value = user.email || '';
+      }
+
+      // Load preferences from API
+      try {
+        const token = sessionStorage.getItem('token');
+        const response = await fetch('/api/preferences', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        const data = await response.json();
+        
+        if (data.ok && data.preferences) {
+          const prefs = data.preferences;
+          
+          updateToggle('notificationToggle', prefs.notifications !== false);
+          updateToggle('onlineStatusToggle', prefs.online_status !== false);
+          updateToggle('readReceiptsToggle', prefs.read_receipts !== false);
+          
+          // Store preferences in memory for quick access
+          window.userPreferences = prefs;
+        }
+      } catch (err) {
+        console.error('Failed to load preferences:', err);
+      }
+    });
+
+    function getLanguageName(code) {
+      const languages = {
+        'en': 'English',
+        'es': 'Español',
+        'fr': 'Français',
+        'de': 'Deutsch',
+        'hi': 'हिन्दी'
+      };
+      return languages[code] || 'English';
+    }
+
+    function updateToggle(id, active) {
+      const toggle = document.getElementById(id);
+      if (active) {
+        toggle.classList.add('active');
+      } else {
+        toggle.classList.remove('active');
+      }
+    }
+
+    // Edit Profile
+    function openEditProfileModal() {
+      document.getElementById('editProfileModal').classList.add('show');
+    }
+
+    function closeEditProfileModal() {
+      document.getElementById('editProfileModal').classList.remove('show');
+    }
+
+    function saveProfile() {
+      const name = document.getElementById('editName').value.trim();
+      const email = document.getElementById('editEmail').value.trim();
+
+      if (!name || !email) {
+        alert('Please fill in all fields');
+        return;
+      }
+
+      const token = sessionStorage.getItem('token');
+      
+      fetch('/api/profile', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify({ username: name, email })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.ok) {
+          // Update sessionStorage (per-window)
+          const user = JSON.parse(sessionStorage.getItem('user') || '{}');
+          user.username = name;
+          user.email = email;
+          sessionStorage.setItem('user', JSON.stringify(user));
+          
+          // Update UI
+          document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
+          document.getElementById('userName').textContent = name;
+          document.getElementById('userHandle').textContent = '@' + name;
+          
+          alert('Profile updated successfully!');
+          closeEditProfileModal();
+        } else {
+          alert('Error: ' + (data.error || 'Failed to update profile'));
+        }
+      })
+      .catch(err => {
+        console.error('Profile update error:', err);
+        alert('Failed to update profile');
+      });
+    }
+
+    // Change Password
+    function openChangePasswordModal() {
+      document.getElementById('changePasswordModal').classList.add('show');
+    }
+
+    function closeChangePasswordModal() {
+      document.getElementById('changePasswordModal').classList.remove('show');
+    }
+
+    function changePassword() {
+      const current = document.getElementById('currentPassword').value;
+      const newPass = document.getElementById('newPassword').value;
+      const confirm = document.getElementById('confirmPassword').value;
+
+      if (!current || !newPass || !confirm) {
+        alert('Please fill in all fields');
+        return;
+      }
+
+      if (newPass !== confirm) {
+        alert('Passwords do not match');
+        return;
+      }
+
+      if (newPass.length < 6) {
+        alert('Password must be at least 6 characters');
+        return;
+      }
+
+      const token = sessionStorage.getItem('token');
+      
+      fetch('/api/change-password', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify({ currentPassword: current, newPassword: newPass })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.ok) {
+          alert('Password changed successfully!');
+          closeChangePasswordModal();
+          // Clear input fields
+          document.getElementById('currentPassword').value = '';
+          document.getElementById('newPassword').value = '';
+          document.getElementById('confirmPassword').value = '';
+        } else {
+          alert('Error: ' + (data.error || 'Failed to change password'));
+        }
+      })
+      .catch(err => {
+        console.error('Password change error:', err);
+        alert('Failed to change password');
+      });
+    }
+
+    // Notifications
+    function toggleNotifications(btn) {
+      btn.classList.toggle('active');
+      const isActive = btn.classList.contains('active');
+      savePreference('notifications', isActive);
+    }
+
+    // Appearance option removed
+
+    // Privacy toggles
+    function toggleOnlineStatus(btn) {
+      btn.classList.toggle('active');
+      const isActive = btn.classList.contains('active');
+      savePreference('online_status', isActive);
+    }
+
+    function toggleReadReceipts(btn) {
+      btn.classList.toggle('active');
+      const isActive = btn.classList.contains('active');
+      savePreference('read_receipts', isActive);
+    }
+
+    // Save preference to API
+    function savePreference(key, value) {
+      const token = sessionStorage.getItem('token');
+      
+      fetch(`/api/preferences/${key}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify({ value })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.ok) {
+          console.log(`✅ Preference saved: ${key} = ${value}`);
+          window.userPreferences = data.preferences;
+        } else {
+          console.error('Error saving preference:', data.error);
+        }
+      })
+      .catch(err => console.error('Preference save error:', err));
+    }
+
+    // Logout
+    function logout() {
+      if (confirm('Are you sure you want to log out?')) {
+        sessionStorage.removeItem('token');
+        sessionStorage.removeItem('user');
+        window.location.href = '/login';
+      }
+    }
+
+    // Upload profile picture
+    async function uploadProfilePicture() {
+      const fileInput = document.getElementById('profilePictureInput');
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      try {
+        const token = sessionStorage.getItem('token');
+        const res = await fetch('/api/upload-profile-picture', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + token },
+          body: formData
+        });
+        const data = await res.json();
+        if (data.ok) {
+          // Update avatar display
+          const img = document.getElementById('profilePictureImg');
+          img.src = data.user.profile_picture_url;
+          img.style.display = 'block';
+          document.getElementById('avatarText').style.display = 'none';
+          
+          // Update session storage
+          let user = JSON.parse(sessionStorage.getItem('user') || '{}');
+          user.profile_picture_url = data.user.profile_picture_url;
+          sessionStorage.setItem('user', JSON.stringify(user));
+          
+          alert('Profile picture updated!');
+        } else {
+          console.error('Upload failed:', data);
+          alert('Error: ' + (data.error || 'Failed to upload'));
+        }
+      } catch (err) {
+        console.error('Upload error:', err);
+        alert('Network error: ' + err.message);
+      }
+      fileInput.value = '';
+    }
+  </script>
+</body>
+</html>

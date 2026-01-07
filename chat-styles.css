@@ -1,0 +1,250 @@
+:root{
+  --bg:#071216;
+  --card:#0f2a33;
+  --muted:#98a6ad;
+  --accent:#15b0ff;
+  --sidebar-width:320px;
+}
+
+/* Light theme overrides when [data-theme="light"] is set on <html> */
+[data-theme="light"] {
+  --bg: #f6f8fa;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #0ea5e9;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--muted)}
+
+body{display:flex;flex-direction:column}
+
+.app{display:flex;height:100vh;width:100%}
+
+.container{display:flex;height:100vh}
+
+/* Sidebar */
+.sidebar{width:var(--sidebar-width);background:linear-gradient(180deg,var(--card),#0b2630);border-right:1px solid rgba(0,0,0,0.06);display:flex;flex-direction:column;overflow:hidden}
+
+.header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid rgba(255,255,255,.05)}
+
+.header h1{margin:0;font-size:18px;font-weight:600}
+
+.header-actions{display:flex;gap:8px;align-items:center}
+
+.icon-btn{background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:18px;padding:6px}
+.icon-btn:hover{color:#e6f2f3}
+
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#ff9a56,#ff6b6b);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;color:#fff;font-weight:600}
+
+/* Search */
+.search-box{display:flex;align-items:center;background:rgba(255,255,255,.03);border-radius:8px;margin:12px;padding:8px 12px;border:1px solid rgba(255,255,255,.05)}
+
+.search-icon{margin-right:8px;font-size:16px}
+
+.search-box input{flex:1;background:transparent;border:none;color:inherit;outline:none;font-size:14px}
+
+/* Conversations */
+.conversations{flex:1;overflow-y:auto;padding:0;margin:0}
+
+.conversation-item{display:flex;align-items:center;gap:12px;padding:12px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.02);transition:background 0.2s}
+
+.conversation-item:hover{background:rgba(255,255,255,.05)}
+
+.conversation-item.active{background:rgba(21,176,255,.15)}
+
+.conversation-item .avatar{width:48px;height:48px;flex-shrink:0;font-size:20px}
+
+.conv-info{flex:1;min-width:0}
+
+.conv-info h3{margin:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.conv-info p{margin:4px 0 0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.conv-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+
+.conv-meta .time{font-size:12px;color:var(--muted)}
+
+.conv-meta .badge{background:var(--accent);color:#042a31;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.conv-meta .conv-badge{margin-top:4px}
+.conv-meta .unread-badge{min-width:20px;padding:0 6px;border-radius:12px;background:var(--accent);color:#042a31;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+
+/* small white dot shown next to conversation items when there are unread messages */
+.conv-unread-dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 0 2px rgba(255,255,255,0.06);
+  display:inline-block;
+}
+
+/* New chat button */
+.new-chat-btn{position:absolute;bottom:20px;right:20px;width:56px;height:56px;border-radius:50%;background:var(--accent);border:none;color:#042a31;font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(21,176,255,.4);transition:transform 0.2s}
+
+.new-chat-btn:hover{transform:scale(1.1)}
+
+/* Chat area */
+.chat-area{flex:1;display:flex;flex-direction:column;background:var(--bg);height:100%;width:100%}
+
+.chat-empty{text-align:center;color:var(--muted)}
+
+.chat-empty .empty-icon{font-size:64px;margin-bottom:16px}
+
+.chat-empty p{font-size:16px}
+
+.chat-window{display:flex;flex-direction:column;flex:1;padding:20px;overflow-y:auto}
+
+.message{color:var(--muted);text-align:center}
+
+/* Message bubbles */
+.chat-window-messages{padding:18px;display:flex;flex-direction:column;gap:8px;overflow:auto;height:calc(100vh - 160px)}
+.bubble{max-width:70%;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,0.04);color:inherit}
+.bubble.me{align-self:flex-end;background:linear-gradient(90deg,var(--accent),#0ab1d6);color:#042a31;text-align:right}
+.bubble.them{align-self:flex-start;background:rgba(0,0,0,0.04);text-align:left}
+.message-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,0.03);background:transparent}
+.message-form input{flex:1;padding:12px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+.message-form button{background:var(--accent);border:0;padding:10px 16px;border-radius:8px;color:#042a31;font-weight:700;cursor:pointer}
+
+.icon-btn-form{background:transparent;border:none;color:var(--muted);font-size:18px;padding:8px;cursor:pointer;transition:color 0.2s}
+.icon-btn-form:hover{color:#e6f2f3}
+
+.emoji-picker{position:absolute;bottom:80px;left:20px;background:var(--card);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:12px;z-index:100;max-width:320px}
+.emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.emoji-grid span{cursor:pointer;font-size:20px;padding:4px;text-align:center;border-radius:6px;transition:background 0.2s}
+.emoji-grid span:hover{background:rgba(255,255,255,0.05)}
+
+/* Floating "New messages" indicator shown when user is scrolled up */
+.new-messages-indicator{
+  position:fixed;
+  right:32px;
+  bottom:96px;
+  background:var(--accent);
+  color:#042a31;
+  padding:8px 12px;
+  border-radius:20px;
+  box-shadow:0 8px 24px rgba(0,0,0,.5);
+  cursor:pointer;
+  z-index:200;
+  display:none;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+}
+.new-messages-indicator.show{display:flex}
+.new-messages-indicator .dot{width:10px;height:10px;border-radius:50%;background:#042a31}
+
+/* small white dot shown next to new messages when user is scrolled up */
+.message-unread-dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 0 2px rgba(255,255,255,0.06);
+  align-self:center;
+  margin-left:6px;
+}
+
+/* Delete button on own messages (shown on hover) */
+.msg-delete-btn{
+  background:transparent;
+  border:none;
+  color:var(--muted);
+  font-size:14px;
+  padding:4px 8px;
+  cursor:pointer;
+  opacity:0;
+  transition:opacity 0.2s,color 0.2s;
+  margin-left:8px;
+}
+.bubble:hover .msg-delete-btn{opacity:1}
+.msg-delete-btn:hover{color:#ff6b6b}
+
+/* Reaction button (shown on hover) */
+.msg-react-btn{
+  background:transparent;
+  border:none;
+  font-size:16px;
+  padding:4px 8px;
+  cursor:pointer;
+  opacity:0;
+  transition:opacity 0.2s;
+  margin-left:4px;
+}
+.bubble:hover .msg-react-btn{opacity:1}
+
+/* Reaction picker popup */
+.reaction-picker{
+  display:flex;
+  gap:4px;
+  padding:8px;
+  background:var(--card);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px;
+  z-index:300;
+  margin-top:4px;
+}
+.reaction-picker button{
+  background:transparent;
+  border:none;
+  font-size:18px;
+  padding:4px 8px;
+  cursor:pointer;
+  border-radius:4px;
+  transition:background 0.2s;
+}
+.reaction-picker button:hover{background:rgba(255,255,255,0.1)}
+
+/* Reactions display below message */
+.message-reactions{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:6px;
+  padding-top:6px;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+.reaction-badge{
+  display:inline-block;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:12px;
+  padding:2px 8px;
+  font-size:12px;
+  transition:background 0.2s,border-color 0.2s;
+}
+.reaction-badge:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2)}
+
+/* Modal */
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:1000}
+
+.modal-content{background:var(--card);border-radius:12px;padding:20px;max-width:300px;width:90%;box-shadow:0 12px 48px rgba(0,0,0,.7)}
+
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+
+.modal-header h2{margin:0;font-size:18px}
+
+.close-btn{background:transparent;border:none;color:var(--muted);font-size:24px;cursor:pointer}
+
+.close-btn:hover{color:#e6f2f3}
+
+.modal-body{display:flex;flex-direction:column;gap:10px}
+
+.btn-logout{background:#ff6b6b;color:#fff;border:none;padding:12px;border-radius:8px;font-weight:600;cursor:pointer;font-size:14px}
+
+.btn-logout:hover{background:#ff5252}
+
+/* Scrollbar */
+.conversations::-webkit-scrollbar{width:6px}
+.conversations::-webkit-scrollbar-track{background:transparent}
+.conversations::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px}
+.conversations::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2)}
+
+/* Desktop */
+@media (min-width: 900px) {
+  .sidebar{width:380px}
+  .conversation-item{padding:14px 16px}
+  .conv-info h3{font-size:15px}
+  .conv-info p{font-size:13px}
+  .new-chat-btn{width:64px;height:64px;font-size:28px;bottom:28px;right:28px}
+}

@@ -1,0 +1,42 @@
+:root{
+  --bg:#071216;
+  --card:#0f2a33;
+  --muted:#98a6ad;
+  --accent:#15b0ff;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#041018 0%,#071a20 100%);color:#e6f2f3}
+body{display:flex;align-items:center;justify-content:center;padding:32px}
+.card{width:360px;background:linear-gradient(180deg,var(--card),#0b2630);border-radius:12px;padding:28px;box-shadow:0 6px 24px rgba(0,0,0,.6);}
+.logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(180deg,#14b0ff,#0aa0d6);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:30px}
+.title{text-align:center;margin:6px 0 0;font-size:20px}
+.subtitle{text-align:center;color:var(--muted);font-size:13px;margin:8px 0 20px}
+.form{display:flex;flex-direction:column;gap:12px}
+.field-label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.input-wrap{display:flex;align-items:center;background:rgba(255,255,255,0.03);border-radius:8px;padding:12px 12px}
+.input-wrap .icon{margin-right:10px;opacity:.9}
+.input-wrap input{flex:1;background:transparent;border:0;color:inherit;outline:none;font-size:14px}
+.pwd-toggle{background:transparent;border:0;color:var(--muted);cursor:pointer}
+.primary{margin-top:8px;background:var(--accent);color:#042a31;border:0;padding:12px;border-radius:8px;font-weight:600;font-size:16px;cursor:pointer}
+.primary:hover{filter:brightness(.95)}
+.small{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+.small a{color:var(--accent);text-decoration:none}
+
+/* Desktop / larger screens */
+@media (min-width: 900px) {
+  body{padding:60px}
+  .card{
+    width:520px;
+    padding:36px 40px;
+    border-radius:16px;
+    box-shadow:0 12px 48px rgba(0,0,0,.7);
+  }
+  .logo{width:80px;height:80px;border-radius:14px;margin-bottom:18px;font-size:34px}
+  .title{font-size:28px}
+  .subtitle{font-size:15px;margin-bottom:22px}
+  .input-wrap{padding:14px 14px}
+  .input-wrap input{font-size:16px}
+  .field-label{font-size:13px}
+  .primary{padding:14px;border-radius:10px;font-size:18px}
+  .form{gap:14px}
+}
